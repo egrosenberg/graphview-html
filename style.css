@@ -1,0 +1,88 @@
+body {
+  --g-node-z-index: 20;
+  --g-edge-z-index: 10;
+
+  --g-scale: 100px;
+
+  --g-offset-x: 0;
+  --g-offset-y: 0;
+
+  --g-node-border-color: black;
+  --g-edge-border-style: solid;
+  overflow: hidden;
+
+  --g-font-size: 16;
+}
+
+.vg {
+  font-size: calc(var(--g-scale) / 100 * var(--g-font-size) * 2);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.vg .g-canvas {
+  position: relative;
+  background-color: red;
+}
+
+.vg .g-node {
+  z-index: var(--g-node-z-index);
+  cursor: pointer;
+  user-select: none;
+
+  border-radius: 50%;
+
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+
+  --base-offset-x: (
+    var(--g-offset-x) * var(--g-scale) + var(--g-node-pos-x) * var(--g-scale)
+  );
+  --base-offset-y: (
+    var(--g-offset-y) * var(--g-scale) + var(--g-node-pos-y) * var(--g-scale)
+  );
+  --width: (var(--g-node-width) * var(--g-scale));
+  --height: (var(--g-node-height) * var(--g-scale));
+
+  left: calc(var(--base-offset-x) - var(--width) / 2);
+  bottom: calc(var(--base-offset-y) - var(--height) / 2);
+  width: calc(var(--width));
+  height: calc(var(--height));
+
+  background-color: var(--g-node-color);
+  border-width: var(--g-node-border-width);
+  border-color: var(--g-node-border-color);
+}
+
+.vg .g-node:hover {
+  transform: scale(105%);
+}
+
+.vg .g-edge {
+  z-index: var(--g-edge-z-index);
+  position: absolute;
+  transform-origin: top left;
+  height: 0;
+
+  --base-offset-x: (
+    var(--g-offset-x) * var(--g-scale) + var(--g-edge-start-x) * var(--g-scale)
+  );
+  --base-offset-y: (
+    var(--g-offset-y) * var(--g-scale) + var(--g-edge-start-y) * var(--g-scale)
+  );
+  --width: (var(--g-edge-length) * var(--g-scale));
+
+  left: calc(var(--base-offset-x));
+  bottom: calc(var(--base-offset-y));
+  width: calc(var(--width));
+  border-top-style: var(--g-edge-border-style);
+  border-top-width: var(--g-edge-border-width);
+  border-top-color: var(--g-edge-color);
+  transform: rotate(var(--g-edge-angle));
+}
