@@ -1,3 +1,12 @@
+html,
+body {
+  min-height: 100%;
+  overflow: hidden;
+}
+body {
+  height: 100vh;
+}
+
 body {
   --g-node-z-index: 20;
   --g-edge-z-index: 10;
@@ -37,6 +46,7 @@ body {
 
   position: absolute;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   border-style: solid;
@@ -84,5 +94,21 @@ body {
   border-top-style: var(--g-edge-border-style);
   border-top-width: var(--g-edge-border-width);
   border-top-color: var(--g-edge-color);
-  transform: rotate(var(--g-edge-angle));
+  transform: translateY(calc(-1 * var(--g-edge-border-width)))
+    rotate(var(--g-edge-angle));
+}
+.vg .g-edge .g-edge-arrow {
+  --size: calc(0.15 * var(--g-scale));
+  width: var(--size);
+  height: var(--size);
+  background-color: var(--g-edge-color);
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) rotate(-135deg);
+  clip-path: polygon(0% 0%, 0% 100%, 100% 100%, 50% 50%, 0% 0%);
+  position: relative;
+  left: calc(
+    var(--g-edge-length) * var(--g-scale) - (var(--g-node-width) / 2) *
+      var(--g-scale) - var(--size)
+  );
+  top: 0px;
 }

@@ -227,7 +227,7 @@ function buildNode(node) {
     }
   }
 
-  return `<div class="g-node" style="${style}">${node.label}</div>`;
+  return `<div class="g-node" style="${style}"  data-label="${node.label}">${node.label}</div>`;
 }
 
 /**
@@ -273,7 +273,7 @@ function buildEdge(edge, nodes) {
   style += edge.lineStyle ? `--g-edge-border-style: ${edge.lineStyle};` : "";
   style += edge.colorHex ? `--g-edge-color: ${edge.colorHex};` : "";
 
-  return `<div class="g-edge" style="${style}"></div>`;
+  return `<div class="g-edge" style="${style}"><div class="g-edge-arrow"></div></div>`;
 }
 
 /**
